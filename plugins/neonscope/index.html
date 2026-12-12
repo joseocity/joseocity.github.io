@@ -78,6 +78,12 @@ nav .w { display: flex; align-items: center; justify-content: space-between; hei
 .brand { display: flex; flex-direction: column; line-height: 1; }
 .brand b { font-family: var(--h); font-weight: 700; font-size: 22px; letter-spacing: .1em; }
 .brand small { font-family: var(--m); font-size: 11px; letter-spacing: .4em; color: var(--dim); margin-top: 4px; }
+.home { display: flex; align-items: center; gap: 22px; }
+.back { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px 0 12px; border: 1px solid var(--line3); font-family: var(--m); font-size: 11px; letter-spacing: .32em; color: var(--soft); transition: color .2s, border-color .2s, background .2s; }
+.back svg { transition: transform .25s var(--snap); }
+.back:hover { color: var(--txt); border-color: var(--red); background: rgba(255,51,72,.08); }
+.back:hover svg { transform: translateX(-3px); }
+.back:focus-visible { outline: 1px solid var(--red); outline-offset: 4px; }
 nav .links { display: flex; gap: 30px; font-family: var(--h); font-weight: 600; font-size: 15px; letter-spacing: .16em; color: var(--soft); }
 nav .links a:hover { color: var(--txt); }
 nav .r { display: flex; align-items: center; gap: 14px; }
@@ -441,7 +447,7 @@ footer .meta { display: flex; flex-direction: column; gap: 10px; color: var(--di
   footer .w { flex-direction: column; align-items: flex-start; } #stats { text-align: left; } #vault form { margin-left: 0; }
   #sticky { right: 12px; bottom: 12px; }
 }
-@media (max-width: 520px) { nav .r .btn { display: none; } .g-cust .frame .top span { display: none; } .cards { grid-template-columns: minmax(0, 1fr); } .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { nav .r .btn { display: none; } .back span { display: none; } .back { padding: 0 14px; } .home { gap: 14px; } .g-cust .frame .top span { display: none; } .cards { grid-template-columns: minmax(0, 1fr); } .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal, tbody tr, .inv .slot { opacity: 1; transform: none; } .wipe { clip-path: none; }
@@ -460,7 +466,10 @@ footer .meta { display: flex; flex-direction: column; gap: 10px; color: var(--di
 
 <nav id="nav">
   <div class="w">
-    <a class="brand" href="#"><b>NEONSCOPE</b><small>JOSEOCITY</small></a>
+    <div class="home">
+      <a class="back" id="volver" href="../../" aria-label="Regresar a JOSEOCITY"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H2M6.5 2.5 2 7l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>JOSEOCITY</span></a>
+      <a class="brand" href="#"><b>NEONSCOPE</b><small>JOSEOCITY</small></a>
+    </div>
     <div class="links">
       <a class="u" href="#gratis">GRATIS</a><a class="u" href="#esfera">ESFERA</a><a class="u" href="#personaliza">PERSONALIZA</a><a class="u" href="#barra">BARRA</a><a class="u" href="#pro">PRO</a><a class="u" href="#alpha">ALPHA</a>
     </div>
