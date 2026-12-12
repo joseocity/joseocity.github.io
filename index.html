@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JOSEOCITY</title>
+<meta name="description" content="joseocity">
+<meta property="og:title" content="JOSEOCITY">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.hero { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 96px var(--gut) 48px; }
+.mark { padding: clamp(28px, 5vw, 64px) clamp(20px, 4vw, 56px); }
+.mark h1 {
+  font-family: var(--w); font-weight: 700; line-height: 1; white-space: nowrap;
+  font-size: clamp(30px, 10.4vw, 168px); letter-spacing: .06em; margin-right: -.06em;
+  color: var(--txt);
+}
+.mark h1 span { display: inline-block; }
+.mark h1 span.r { color: var(--red); }
+.mark .bar { height: 2px; margin-top: clamp(18px, 2.4vw, 32px); background: var(--line3); position: relative; overflow: hidden; }
+.mark .bar::after { content: ""; position: absolute; inset: 0; width: 18%; background: var(--red); animation: scan 4.8s var(--ease) infinite; }
+@keyframes scan { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(560%); } }
+.mark > .c { opacity: 0; animation: corner .7s var(--ease) .15s forwards; }
+@keyframes corner { from { opacity: 0; transform: scale(1.6); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mark > .c { opacity: 1; } }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Principal">
+  <a class="home" href="./" aria-label="Inicio"><i></i><span>JOSEOCITY</span></a>
+  <ul><li><a href="plugins/">PLUGINS</a></li></ul>
+</nav>
+<main>
+  <section class="hero">
+    <div class="mark frame">
+      <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+      <h1 id="word" aria-label="JOSEOCITY">JOSEOCITY</h1>
+      <div class="bar"></div>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const el = document.getElementById("word"), word = "JOSEOCITY", red = 4; // la O del centro en rojo
+  const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const draw = (n, t) => {
+    el.innerHTML = [...word].map((ch, i) => {
+      const c = i < n ? ch : glyphs[(Math.random() * glyphs.length) | 0];
+      return `<span aria-hidden="true"${i === red && i < n ? ' class="r"' : ""}>${c}</span>`;
+    }).join("");
+  };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { draw(word.length); return; }
+  const t0 = performance.now(), dur = 900;
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur);
+    draw(Math.floor(k * word.length));
+    if (k < 1) requestAnimationFrame(step); else draw(word.length);
+  };
+  requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>

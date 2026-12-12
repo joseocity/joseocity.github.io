@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLUGINS · JOSEOCITY</title>
+<meta name="description" content="Plugins · joseocity">
+<meta property="og:title" content="PLUGINS · JOSEOCITY">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+.wrap { max-width: 1200px; margin: 0 auto; padding: 136px var(--gut) 96px; }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line2); }
+.head h1 { font-family: var(--w); font-weight: 700; font-size: clamp(26px, 4.4vw, 56px); letter-spacing: .12em; line-height: 1; }
+.head .n { color: var(--dim); letter-spacing: .24em; font-size: 12px; white-space: nowrap; }
+.head .n b { color: var(--red); font-weight: 500; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 24px; margin-top: 40px; }
+.card { display: block; background: var(--bg2); border: 1px solid var(--line2); transition: border-color .3s var(--ease); }
+.card .shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line2); background: var(--bg); }
+.card .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease), filter .5s var(--ease); filter: saturate(.9) brightness(.9); }
+.card .shot > .c { z-index: 1; opacity: 0; transition: opacity .3s var(--ease), inset .4s var(--ease); }
+.card .info { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; }
+.card h2 { font-family: var(--w); font-weight: 700; font-size: 18px; letter-spacing: .14em; }
+.card .tag { font-size: 11px; letter-spacing: .24em; color: var(--red); border: 1px solid rgba(255,51,72,.45); padding: 5px 9px 5px 11px; }
+.card .go { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--line3); color: var(--soft); transition: all .3s var(--ease); }
+.card .right { display: flex; align-items: center; gap: 14px; }
+.card:hover { border-color: var(--line3); }
+.card:hover .shot img { transform: scale(1.025); filter: none; }
+.card:hover .shot > .c { opacity: 1; }
+.card:hover .go { background: var(--red); border-color: var(--red); color: var(--bg); }
+.shot.frame > .c.tl { top: 12px; left: 12px; } .shot.frame > .c.tr { top: 12px; right: 12px; }
+.shot.frame > .c.bl { bottom: 12px; left: 12px; } .shot.frame > .c.br { bottom: 12px; right: 12px; }
+@media (max-width: 560px) { .wrap { padding-top: 104px; } .card h2 { font-size: 15px; } }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Principal">
+  <a class="home" href="../" aria-label="Inicio"><i></i><span>JOSEOCITY</span></a>
+  <ul><li><a href="./" aria-current="page">PLUGINS</a></li></ul>
+</nav>
+<main class="wrap">
+  <div class="head"><h1>PLUGINS</h1><span class="n"><b>01</b> / 01</span></div>
+  <div class="grid">
+    <a class="card" href="neonscope/">
+      <div class="shot frame">
+        <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+        <img src="neonscope/vid/plugin.jpg" alt="NeonScope" width="1600" height="1028">
+      </div>
+      <div class="info">
+        <h2>NEONSCOPE</h2>
+        <div class="right"><span class="tag">ALPHA</span><span class="go" aria-hidden="true">→</span></div>
+      </div>
+    </a>
+  </div>
+</main>
+</body>
+</html>
